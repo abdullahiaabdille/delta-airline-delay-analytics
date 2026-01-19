@@ -1,0 +1,103 @@
+# ✈️ Delta Airline Delay Analytics
+
+## Overview
+This project analyzes U.S. airline arrival delay data with a focus on **Delta Air Lines (DL)** to understand
+operational reliability, identify key drivers of delays, and evaluate performance across airports, seasons,
+and delay causes. The goal is to surface actionable insights that support airline operations, planning,
+and reliability initiatives.
+
+---
+
+## Business Objective
+- Measure Delta’s on-time performance and delay severity
+- Identify dominant delay causes (carrier, weather, NAS, late aircraft)
+- Compare performance across airports and time periods
+- Provide KPI-ready outputs and dashboards for operational decision-making
+
+---
+
+## Dataset
+**Source:** U.S. Department of Transportation / Bureau of Transportation Statistics (BTS)  
+**Dataset:** Airline Delay Cause Data (Monthly, by Airport & Carrier)
+
+**Key Fields Used:**
+- Flight volume & reliability: `arr_flights`, `arr_del15`, `arr_cancelled`, `arr_diverted`
+- Delay severity: `arr_delay`
+- Delay causes (minutes & counts):
+  - `carrier_delay`, `weather_delay`, `nas_delay`
+  - `late_aircraft_delay`, `security_delay`
+
+---
+
+## Metrics & KPIs
+- On-time rate (arrival < 15 minutes late)
+- Delay rate (15+ minutes)
+- Average arrival delay (minutes)
+- Cancellation rate
+- Delay minutes by cause (% contribution)
+
+---
+
+## Methodology
+1. Data ingestion & schema validation  
+2. Column standardization and type enforcement  
+3. Delta-only filtering (`carrier = 'DL'`)  
+4. Feature engineering:
+   - Delay rates
+   - Cancellation rates
+   - Seasonality
+   - Delay cause dominance
+5. Airport-level and time-based aggregation
+6. Visualization and dashboard preparation
+
+---
+
+## Key Insights (Example)
+- Late aircraft delays account for a significant share of total delay minutes at major hubs
+- Summer months show higher delay volatility compared to winter
+- Certain airports contribute disproportionately to total delay minutes despite moderate flight volume
+
+---
+
+## Tools & Technologies
+- Python (pandas, numpy)
+- SQL-style aggregations
+- Power BI / Tableau (dashboarding)
+- GitHub (version control)
+
+---
+
+## Repository Structure
+delta-airline-delay-analytics/
+│
+├── data/ # Raw or processed CSVs (not always committed)
+├── notebooks/ # EDA and modeling notebooks
+├── src/ # Python scripts for data prep
+├── assets/ # Dashboard screenshots
+├── README.md
+
+
+---
+
+## Next Steps
+- Build predictive models for delay risk
+- Add hub-level comparisons (ATL, MSP, DTW, JFK, LGA, SLC)
+- Deploy an interactive operations dashboard
+
+---
+
+## Author
+**Abdullahi Abdille**  
+Data Analyst | Analytics Consultant  
+
+
+
+
+
+
+
+
+
+
+
+
